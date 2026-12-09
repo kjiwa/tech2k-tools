@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+Python 3.10 is no longer supported. The minimum is now 3.11.5, which the
+patched soupsieve (the selector library beautifulsoup4 uses) requires; the
+lockfile moves to it, closing four denial-of-service advisories.
+
 ## 1.1.0
 
 `inventory-updater-gui --demo` runs the GUI against a fake Marcone client with

@@ -11,7 +11,7 @@ Tools for appliance parts pricing and inventory synchronization.
 
 ## Prerequisites
 
-- Python >= 3.10
+- Python >= 3.11.5
 - [uv](https://docs.astral.sh/uv/)
 
 ## Setup

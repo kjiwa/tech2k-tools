@@ -7,7 +7,7 @@ import sqlite3
 import threading
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -41,7 +41,7 @@ def _is_expired(
         return False
     try:
         updated_at = datetime.fromisoformat(updated_at_str)
-        current_time = now or datetime.now(timezone.utc)
+        current_time = now or datetime.now(UTC)
         return (current_time - updated_at).total_seconds() > max_age_seconds
     except ValueError:
         return True
@@ -178,7 +178,7 @@ class PriceCache:
 
         cached_map: dict[str, PartPricing] = {}
         missing_set: set[str] = set()
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         step = max(1, chunk_size or self.chunk_size)
 
         with self._connection() as conn:
@@ -231,7 +231,7 @@ class PriceCache:
     def set(self, pricing: PartPricing, status: str = "ok") -> None:
         """Cache pricing for a part."""
         clean_part = pricing.part_number.strip().upper()
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(UTC).isoformat()
         metadata_json = json.dumps(pricing.metadata) if pricing.metadata else ""
 
         with self._write_lock, self._connection() as conn:
@@ -270,7 +270,7 @@ class PriceCache:
     def set_not_found(self, part_number: str) -> None:
         """Record that a part was not found to prevent redundant lookups."""
         clean_part = part_number.strip().upper()
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(UTC).isoformat()
         with self._write_lock, self._connection() as conn:
             conn.execute(
                 """

@@ -4,7 +4,7 @@ Synchronize inventory spreadsheets (`.xlsx`) with pricing from Marcone via deskt
 
 ## Prerequisites
 
-- Python >= 3.10
+- Python >= 3.11.5
 - [uv](https://docs.astral.sh/uv/)
 
 ## Setup

@@ -16,7 +16,7 @@ Standalone:
 pip install -e ./marcone
 ```
 
-Requires Python >= 3.10, `requests`, and `beautifulsoup4`.
+Requires Python >= 3.11.5, `requests`, and `beautifulsoup4`.
 
 ## Usage
 
