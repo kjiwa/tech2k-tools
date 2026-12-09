@@ -1,12 +1,7 @@
 from __future__ import annotations
 
-import sys
 from types import TracebackType
-
-if sys.version_info >= (3, 11):
-    from typing import Self
-else:
-    from typing_extensions import Self
+from typing import Self
 
 from marcone.exceptions import PartNotFoundError
 from marcone.models import PartPricing

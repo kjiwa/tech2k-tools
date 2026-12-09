@@ -2,7 +2,7 @@
 name = "tech2k-tools"
 version = "1.1.0"
 license = "MIT"
-requires-python = ">=3.10"
+requires-python = ">=3.11.5"
 dependencies = [
     "marcone",
     "inventory-updater",
@@ -26,7 +26,7 @@ dev = [
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
